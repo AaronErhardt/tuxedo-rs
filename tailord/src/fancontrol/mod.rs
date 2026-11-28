@@ -134,11 +134,9 @@ impl FanRuntimeData {
 
     #[tracing::instrument(level = "trace", skip(self))]
     fn set_speed(&mut self, new_speed: u8) {
-        if self.fan_speed != new_speed {
-            self.fan_speed = new_speed;
-            if let Err(err) = self.io.set_fan_speed_percent(self.fan_idx, new_speed) {
-                tracing::error!("Failed setting new fan speed: `{err}`");
-            }
+        self.fan_speed = new_speed;
+        if let Err(err) = self.io.set_fan_speed_percent(self.fan_idx, new_speed) {
+            tracing::error!("Failed setting new fan speed: `{err}`");
         }
     }
 }
